@@ -8,47 +8,30 @@ import Link from "next/link";
 
 interface ProjectCardProps {
   project: Project;
-  index: number;
 }
 
-export const ProjectCard = ({ project, index }: ProjectCardProps) => {
+export const ProjectCard = ({ project }: ProjectCardProps) => {
   const image = project.coverImage ?? project.gallery?.[0];
 
   return (
     <Link href={`/projects/${project.slug}`} className="group block h-full">
-      <article
-        className="relative flex h-full flex-col overflow-hidden rounded-xl border border-border surface-2 p-5 transition-all hover:border-primary/40"
-        style={{
-          animationDelay: `${0.08 * (index + 1)}s`,
-          boxShadow: "var(--shadow-elevate-1)",
-          transform: `perspective(1100px) rotateX(3deg) rotateY(${
-            (index % 3) - 1
-          }deg)`,
-        }}
-      >
-        <div className="relative mb-5 aspect-video overflow-hidden rounded-lg border border-border/70 bg-background/60">
-          {image ? (
-            <Image
-              fill
-              src={image}
-              alt={`${project.name} project preview`}
-              loading="lazy"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 384px"
-            />
-          ) : (
-            <div className="h-full w-full gradient-primary opacity-90" />
-          )}
+      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-card p-5 transition-colors hover:bg-card/70">
+        <div className="relative mb-5 aspect-video overflow-hidden rounded-xl bg-background">
+          <Image
+            fill
+            src={image ?? "/assets/projects-editorial.webp"}
+            alt=""
+            loading="lazy"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 767px) 100vw, (max-width: 1240px) 50vw, 600px"
+          />
         </div>
 
-        <div className="flex items-baseline gap-3 font-mono text-xs">
-          <span className="text-primary">
-            {dateFormatter(project.publishedAt)}
-          </span>
-          <span className="text-muted-foreground">/ project</span>
+        <div className="flex items-baseline gap-3 text-xs text-muted-foreground">
+          <time dateTime={project.publishedAt}>{dateFormatter(project.publishedAt)}</time>
         </div>
 
-        <h3 className="mt-2 font-display text-2xl text-foreground transition-colors group-hover:text-primary">
+        <h3 className="mt-2 font-display text-2xl text-foreground group-hover:underline underline-offset-4">
           {project.name}
         </h3>
 

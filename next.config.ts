@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/og-image.webp",
+        source: "/portfolio-editorial.webp",
         headers: [
           {
             key: "Cache-Control",

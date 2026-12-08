@@ -40,7 +40,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           ) : null}
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-soft">
+        <div className="rounded-3xl bg-card p-6">
           <div className="space-y-4 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Status</span>
@@ -72,7 +72,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
       {heroImage ? (
         <section className="mt-12">
-          <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-soft">
+          <div className="overflow-hidden rounded-3xl bg-card">
             <Image
               width={1400}
               height={800}
@@ -84,7 +84,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           {gallery.length ? (
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {gallery.map((image, index) => (
-                <div key={`${project.id}-gallery-${index}`} className="overflow-hidden rounded-2xl border border-border/60 bg-card">
+                <div key={`${project.id}-gallery-${index}`} className="overflow-hidden rounded-3xl bg-card">
                   <Image
                     width={1200}
                     height={900}
@@ -99,7 +99,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         </section>
       ) : null}
 
-      <section className="mt-12 rounded-2xl border border-border/60 bg-card/60 p-6 shadow-soft md:p-8">
+      <section className="mt-12 rounded-3xl bg-card/60 p-6 md:p-8">
         <h2 className="mb-4 text-2xl font-semibold">Overview</h2>
         <p className="text-base leading-7 text-muted-foreground">{project.description}</p>
       </section>

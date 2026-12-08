@@ -47,7 +47,7 @@ export async function CodeBlock({ code, language }: CodeBlockProps) {
 
   const html = await codeToHtml(code, {
     lang,
-    theme: "github-dark",
+    theme: "github-light",
   });
 
   return (

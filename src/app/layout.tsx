@@ -1,37 +1,24 @@
-import type { Metadata } from "next";
-import { JetBrains_Mono, Oswald, Poppins } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { baseJsonLdGraph, siteUrl } from "@/lib/seo";
+import { baseJsonLdGraph, siteName, siteUrl } from "@/lib/seo";
 
-const poppins = Poppins({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const oswald = Oswald({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "Ahmed Hrabi Portfolio",
+  applicationName: siteName,
+  manifest: "/manifest.webmanifest",
   category: "Web Development",
+  appleWebApp: {
+    title: siteName,
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -77,17 +64,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Ahmed Hrabi Portfolio",
+    siteName,
     title:
       "Ahmed Hrabi | Payload CMS Consultant & Full-Stack JavaScript Developer",
     description:
       "Tunisia-based Payload CMS consultant and full-stack JavaScript developer building performant, SEO-friendly web platforms for remote teams.",
     images: [
       {
-        url: "/og-image.webp",
+        url: "/portfolio-editorial.webp",
         width: 1200,
         height: 630,
-        alt: "Ahmed Hrabi Portfolio",
+        alt: siteName,
       },
     ],
   },
@@ -96,7 +83,7 @@ export const metadata: Metadata = {
     title: "Ahmed Hrabi | Payload CMS Consultant & Full-Stack JS Developer",
     description:
       "Tunisia-based Payload CMS consultant and full-stack JavaScript developer for remote teams.",
-    images: ["/og-image.webp"],
+    images: ["/portfolio-editorial.webp"],
     creator: "@hrabi_dev",
   },
   robots: {
@@ -123,6 +110,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
     apple: "/favicon.svg",
   },
+  other: {
+    "apple-mobile-web-app-title": siteName,
+  },
 };
 
 export default function RootLayout({
@@ -131,16 +121,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${poppins.variable} ${oswald.variable} ${jetBrainsMono.variable} dark`}
-      suppressHydrationWarning
-    >
+    <html lang="en">
       <body className="antialiased">
         <JsonLd data={baseJsonLdGraph()} />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
         >
           Skip to main content
         </a>

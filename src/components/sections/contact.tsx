@@ -41,86 +41,50 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="relative overflow-hidden py-20">
-      <div className="absolute inset-0 iso-grid opacity-25" aria-hidden="true" />
-
-      <div className="relative mx-auto max-w-6xl px-5">
-        <div className="mb-12 text-center opacity-0 animate-fade-up">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            Get in touch
-          </p>
-          <h2 className="mt-2 font-display text-4xl text-foreground md:text-5xl">
-            Let&apos;s build something{" "}
-            <span className="text-gradient-primary">reliable</span>.
+    <section id="contact" className="border-t py-14 md:py-20">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-[1fr_1.05fr]">
+        <div className="rounded-3xl bg-peach p-6 text-sienna sm:p-10">
+          <h2 className="max-w-lg text-[clamp(2.4rem,4.6vw,3.75rem)] leading-[1.1] text-balance">
+            Let&apos;s build something <em>reliable.</em>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-muted-foreground">
-            Share the product, platform, or website you want to build. I am
-            open to freelance and full-time opportunities with teams in Tunisia
-            and remote-first companies.
+          <p className="mt-5 max-w-md text-base leading-relaxed">
+            Tell me what you’re working on. I’m available for freelance and
+            full-time opportunities in Tunisia and with remote teams.
           </p>
-        </div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="space-y-6">
-            <div className="space-y-3">
-              {contactInfo.map((item) => (
-                <div
-                  key={item.label}
-                  className="group flex items-center gap-4 rounded-xl border border-border surface-2 p-4 transition-all hover:border-primary/40"
-                  style={{ boxShadow: "var(--shadow-elevate-1)" }}
-                >
-                  <div className="grid size-11 place-items-center rounded-md border border-primary/30 bg-primary/10 text-primary">
-                    <item.icon className="size-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="font-medium text-foreground transition-colors hover:text-primary"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="font-medium text-foreground">{item.value}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="rounded-xl border border-border surface-2 p-5">
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Connect
-              </p>
-              <div className="mt-4 flex gap-3">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="grid size-11 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                  >
-                    <social.icon className="size-5" aria-hidden="true" />
+          <ul className="mt-7 divide-y divide-sienna/15 border-y border-sienna/15">
+            {contactInfo.map(({ icon: Icon, label, value, href }) => (
+              <li key={label} className="flex min-w-0 items-center gap-3 py-3 text-sm">
+                <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <span className="sr-only">{label}</span>
+                {href ? (
+                  <a href={href} className="min-w-0 rounded-sm break-all underline-offset-4 hover:underline">
+                    {value}
                   </a>
-                ))}
-              </div>
-            </div>
+                ) : (
+                  <span>{value}</span>
+                )}
+              </li>
+            ))}
+          </ul>
 
-            <div className="inline-flex items-center gap-3 rounded-full border border-primary/30 bg-primary/10 px-4 py-3">
-              <span className="size-2.5 rounded-full bg-primary" />
-              <span className="text-sm font-medium text-primary">
-                Available for selected projects
-              </span>
-            </div>
+          <div className="mt-6 flex gap-2">
+            {socialLinks.map(({ icon: Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="grid size-10 place-items-center rounded-full border border-sienna/30 transition-colors hover:bg-sienna/10"
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </a>
+            ))}
           </div>
-
-          <ContactFormLoader />
         </div>
+
+        <ContactFormLoader />
       </div>
     </section>
   );

@@ -13,8 +13,8 @@ export function BlogsGrid({ posts }: BlogsGridProps) {
     <section className="py-16">
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {posts?.map((post, index) => (
-            <BlogCard key={post.id} post={post} index={index} />
+          {posts?.map((post) => (
+            <BlogCard key={post.id} post={post} />
           ))}
         </div>
       </div>

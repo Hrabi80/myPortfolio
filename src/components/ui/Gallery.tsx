@@ -96,7 +96,7 @@ export function Gallery({ images, title, className }: GalleryProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-0 backdrop-blur-sm sm:p-6"
+                  className="fixed inset-0 z-[60] flex items-center justify-center bg-background/95 p-0 backdrop-blur-sm sm:p-6"
                   onClick={closeLightbox}
                   role="dialog"
                   aria-modal="true"
@@ -104,7 +104,7 @@ export function Gallery({ images, title, className }: GalleryProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute right-4 top-4 text-white/70 hover:bg-white/10 hover:text-white"
+                    className="absolute right-4 top-4 z-10 border bg-background text-foreground hover:bg-card"
                     onClick={(e) => {
                       e.stopPropagation();
                       closeLightbox();
@@ -117,7 +117,7 @@ export function Gallery({ images, title, className }: GalleryProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:bg-white/10 hover:text-white"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 z-10 border bg-background text-foreground hover:bg-card"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate("prev");
@@ -130,7 +130,7 @@ export function Gallery({ images, title, className }: GalleryProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:bg-white/10 hover:text-white"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 z-10 border bg-background text-foreground hover:bg-card"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate("next");
@@ -158,7 +158,7 @@ export function Gallery({ images, title, className }: GalleryProps) {
                         sizes="100vw"
                       />
                     )}
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-4 py-1 text-sm text-white backdrop-blur-md">
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border bg-background/90 px-4 py-1 text-sm text-foreground backdrop-blur-md">
                       {lightboxIndex !== null ? lightboxIndex + 1 : 0} /{" "}
                       {images.length}
                     </div>

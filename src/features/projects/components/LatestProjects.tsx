@@ -29,16 +29,13 @@ export async function LatestProjectsSection() {
     <BlockWrapper size="medium">
       <div className="mx-auto max-w-6xl px-5">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="opacity-0 animate-fade-up">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              Recent work
-            </p>
-            <h2 className="mt-1 font-display text-3xl text-foreground md:text-4xl">
+          <div>
+            <h2 className="mt-2 text-[clamp(2.3rem,4.8vw,4rem)] leading-[1.1]">
               Latest projects
             </h2>
           </div>
 
-          <div className="opacity-0 animate-fade-up stagger-1">
+          <div>
             <Button variant="outline" asChild>
               <Link href="/projects">
                 See all projects
@@ -48,9 +45,9 @@ export async function LatestProjectsSection() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {latestProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+        <div className="grid gap-6 md:grid-cols-2 lg:has-[>a:nth-child(3)]:grid-cols-3">
+          {latestProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </div>

@@ -6,39 +6,25 @@ import Link from "next/link";
 
 interface BlogCardProps {
   post: BlogMeta;
-  index: number;
 }
 
-export const BlogCard = ({ post, index }: BlogCardProps) => (
+export const BlogCard = ({ post }: BlogCardProps) => (
   <Link href={`/blog/${post.slug}`} className="group block h-full">
     <article
-      className="grid h-full overflow-hidden rounded-xl border border-border surface-2 transition-all hover:border-primary/40 md:grid-rows-[auto_1fr]"
-      style={{
-        animationDelay: `${0.08 * (index + 1)}s`,
-        boxShadow: "var(--shadow-elevate-1)",
-        transform: `perspective(1100px) rotateY(${index % 2 ? 2 : -2}deg)`,
-      }}
+      className="grid h-full overflow-hidden rounded-3xl bg-card transition-colors hover:bg-card/70 md:grid-rows-[auto_1fr]"
     >
-      <div className="relative aspect-video overflow-hidden border-b border-border/70 bg-background/60">
-        {post.coverImage ? (
-          <Image
-            src={post.coverImage}
-            alt={`${post.title} article cover`}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 33vw, 384px"
-          />
-        ) : (
-          <div className="grid h-full w-full place-items-center gradient-primary">
-            <span className="font-mono text-sm font-semibold text-primary-foreground">
-              Notion article
-            </span>
-          </div>
-        )}
+      <div className="relative aspect-video overflow-hidden bg-background/80">
+        <Image
+          src={post.coverImage ?? "/assets/writing-editorial.webp"}
+          alt=""
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
+        />
       </div>
 
       <div className="flex flex-col p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
+        <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <Calendar className="size-3.5" aria-hidden="true" />
             <time dateTime={post.publishedAt}>{post.publishedAt}</time>
@@ -46,7 +32,7 @@ export const BlogCard = ({ post, index }: BlogCardProps) => (
           <span className="text-primary">/ {post.source}</span>
         </div>
 
-        <h3 className="font-display text-2xl text-foreground transition-colors group-hover:text-primary">
+        <h3 className="font-display text-2xl text-foreground group-hover:underline underline-offset-4">
           {post.title}
         </h3>
 

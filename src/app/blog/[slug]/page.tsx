@@ -36,7 +36,7 @@ export async function generateMetadata(
 
   const url = `/blog/${slug}`;
   const canonical = post.canonicalUrl ?? url;
-  const image = post.coverImage ?? "/assets/blog-illustration.webp";
+  const image = post.coverImage ?? "/assets/writing-editorial.webp";
 
   return {
     title,
@@ -77,7 +77,7 @@ export default async function BlogPostPage({
   }
 
   const pageUrl = absoluteUrl(`/blog/${slug}`);
-  const image = absoluteUrl(post.coverImage ?? "/assets/blog-illustration.webp");
+  const image = absoluteUrl(post.coverImage ?? "/assets/writing-editorial.webp");
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", href: "/" },
     { name: "Blog", href: "/blog" },

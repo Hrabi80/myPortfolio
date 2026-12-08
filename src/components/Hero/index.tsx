@@ -1,53 +1,64 @@
-import Image from "next/image";
+import { ArrowUpRight, FileText, Folder, LayoutGrid, PanelTop } from "lucide-react";
 
 type HeroProps = Readonly<{
-  badge?: string;
   title: string;
+  emphasis: string;
   description: string;
-  imageSrc: string;
+  visual: "projects" | "writing";
 }>;
 
-export function Hero({ badge, title, description, imageSrc }: HeroProps) {
+export function Hero({ title, emphasis, description, visual }: HeroProps) {
+  const projects = visual === "projects";
+
   return (
-    <section className="vanish-bg relative overflow-hidden border-b border-border/60">
-      <div className="absolute inset-0 iso-grid opacity-50" aria-hidden="true" />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1fr_360px] md:py-24">
-        <div className="opacity-0 animate-fade-up">
-          {badge ? (
-            <p className="inline-flex w-fit rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary">
-              {badge}
-            </p>
-          ) : null}
-
-          <h1 className="mt-4 max-w-3xl font-display text-5xl leading-tight text-foreground md:text-6xl">
-            <span className="text-gradient">{title.split(" ")[0]}</span>{" "}
-            <span className="text-gradient-primary">
-              {title.split(" ").slice(1).join(" ")}
-            </span>
+    <section className="border-b">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 md:grid-cols-[1.2fr_1fr] lg:gap-24">
+        <div>
+          <h1 className="text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[1.08] text-balance">
+            {title} <em>{emphasis}</em>
           </h1>
-
-          <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
             {description}
           </p>
         </div>
 
-        <div className="hidden justify-center md:flex">
-          <div
-            className="relative aspect-square w-full max-w-[320px] overflow-hidden rounded-xl border border-border surface-2 p-8"
-            style={{
-              boxShadow: "var(--shadow-elevate-2)",
-              transform: "perspective(1100px) rotateX(4deg) rotateY(-8deg)",
-            }}
-          >
-            <Image
-              src={imageSrc}
-              alt={`${title} illustration`}
-              fill
-              priority
-              className="object-contain p-8"
-              sizes="320px"
-            />
+        <div aria-hidden="true" className="relative mx-auto grid w-full max-w-[27rem] place-items-center rounded-3xl bg-card px-6 pt-8 pb-11 sm:px-12 sm:pt-10 sm:pb-14">
+          <div className="product-artifact w-full -rotate-3 px-4 pt-4 pb-3 sm:px-5">
+            <div className="flex items-center gap-2.5 border-b pb-3 text-sm font-medium">
+              {projects ? <LayoutGrid className="size-4" /> : <FileText className="size-4" />}
+              {projects ? "Project library" : "Article draft"}
+              <span className="ml-auto flex gap-1.5">
+                <span className="size-1.5 rounded-full bg-border" />
+                <span className="size-1.5 rounded-full bg-border" />
+                <span className="size-1.5 rounded-full bg-border" />
+              </span>
+            </div>
+
+            {projects ? (
+              <ul className="divide-y text-xs text-muted-foreground">
+                {["Content platforms", "Web applications", "Multilingual websites"].map((category) => (
+                  <li key={category} className="flex items-center gap-2 py-2.5">
+                    <Folder className="size-3.5" />
+                    {category}
+                    <ArrowUpRight className="ml-auto size-3" />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="space-y-2.5 py-3.5">
+                <div className="h-2.5 w-[55%] rounded-full bg-foreground" />
+                <div className="h-1.5 w-[92%] rounded-full bg-border" />
+                <div className="h-1.5 w-[83%] rounded-full bg-border" />
+                <div className="h-1.5 w-[61%] rounded-full bg-border" />
+              </div>
+            )}
+          </div>
+
+          <div className="product-artifact absolute right-4 bottom-4 flex rotate-3 items-center gap-2 px-3 py-2.5 text-xs sm:right-7 sm:bottom-6">
+            <span className="grid size-7 place-items-center rounded-lg bg-peach text-sienna">
+              <PanelTop className="size-3.5" />
+            </span>
+            {projects ? "Case study" : "Reading view"}
           </div>
         </div>
       </div>

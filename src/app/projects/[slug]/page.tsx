@@ -42,7 +42,7 @@ export async function generateMetadata({
     project.summary ||
     `${project.name}, a full-stack web development project by Ahmed Hrabi.`;
   const image =
-    project.coverImage ?? project.gallery?.[0] ?? "/assets/projects-illustration.webp";
+    project.coverImage ?? project.gallery?.[0] ?? "/assets/projects-editorial.webp";
 
   return {
     title,

@@ -7,6 +7,7 @@ import {
   faqPageJsonLd,
   personId,
   professionalServiceId,
+  siteName,
   websiteId,
 } from "@/lib/seo";
 
@@ -27,10 +28,10 @@ export function buildConsultingServiceMetadata(
       description: service.description,
       url,
       type: "website",
-      siteName: "Ahmed Hrabi Portfolio",
+      siteName,
       images: [
         {
-          url: "/og-image.webp",
+          url: "/portfolio-editorial.webp",
           width: 1200,
           height: 630,
           alt: `${service.title} by Ahmed Hrabi`,
@@ -41,7 +42,7 @@ export function buildConsultingServiceMetadata(
       card: "summary_large_image",
       title: service.seoTitle,
       description: service.description,
-      images: ["/og-image.webp"],
+      images: ["/portfolio-editorial.webp"],
       creator: "@hrabi_dev",
     },
   };
@@ -86,7 +87,7 @@ export function buildConsultingServiceJsonLd(service: ConsultingService) {
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: absoluteUrl("/og-image.webp"),
+          url: absoluteUrl("/portfolio-editorial.webp"),
           width: 1200,
           height: 630,
         },

@@ -7,7 +7,7 @@ const blockWrapperVariants = cva("w-full", {
     size: {
       none: "py-0",
       small: "py-8 md:py-10",
-      medium: "py-12 md:py-16",
+      medium: "py-14 md:py-20",
       high: "py-20 md:py-24",
       hero: "py-32 md:py-40",
     },

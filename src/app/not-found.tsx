@@ -4,11 +4,10 @@ import { Compass, Home, Mail } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="vanish-bg relative min-h-[70vh] overflow-hidden">
-      <div className="absolute inset-0 iso-grid opacity-50" aria-hidden="true" />
+    <div className="relative min-h-[70vh] overflow-hidden">
 
       <div className="relative mx-auto max-w-5xl px-5 py-24 text-center md:py-32">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm text-muted-foreground">
           <Compass className="size-4" aria-hidden="true" />
           Route not found
         </div>

@@ -22,11 +22,10 @@ const iconMap = [Layers3, ShieldCheck, Globe2, Route];
 export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
   return (
     <>
-      <section className="vanish-bg relative overflow-hidden border-b border-border/60">
-        <div className="absolute inset-0 iso-grid opacity-50" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border/60">
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
           <div className="flex flex-col justify-center">
-            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm text-muted-foreground">
               <Sparkles className="size-3.5" aria-hidden="true" />
               {service.eyebrow}
             </p>
@@ -64,16 +63,12 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
             </div>
           </div>
 
-          <div className="perspective-stage flex items-center justify-center">
+          <div className="flex items-center justify-center">
             <aside
-              className="w-full max-w-md rounded-xl border border-border surface-2 p-6"
-              style={{
-                boxShadow: "var(--shadow-elevate-2)",
-                transform: "perspective(1200px) rotateX(4deg) rotateY(-5deg)",
-              }}
+              className="product-artifact w-full max-w-md p-6 md:p-8"
               aria-label={`${service.title} summary`}
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-primary">
+              <p className="text-sm text-muted-foreground">
                 Service snapshot
               </p>
               <h2 className="mt-2 font-display text-3xl text-foreground">
@@ -95,7 +90,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
               </dl>
 
               <div className="mt-5">
-                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   Core keywords
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -117,7 +112,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
       <section className="border-b border-border/60 surface-1 py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            <p className="text-sm text-muted-foreground">
               Outcomes
             </p>
             <h2 className="mt-2 font-display text-3xl text-foreground md:text-4xl">
@@ -126,19 +121,12 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {service.outcomes.map((outcome, index) => (
+            {service.outcomes.map((outcome) => (
               <article
                 key={outcome.title}
-                className="rounded-xl border border-border surface-2 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40"
-                style={{
-                  boxShadow: "var(--shadow-elevate-1)",
-                  transform: `perspective(900px) rotateY(${index % 2 ? 2 : -2}deg)`,
-                }}
+                className="rounded-3xl bg-card p-6"
               >
-                <span className="font-mono text-xs text-primary">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-display text-xl text-foreground">
+                <h3 className="font-display text-xl text-foreground">
                   {outcome.title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -153,7 +141,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-10 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            <p className="text-sm text-muted-foreground">
               Scope
             </p>
             <h2 className="mt-2 font-display text-3xl text-foreground md:text-4xl">
@@ -168,10 +156,10 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
               return (
                 <section
                   key={section.title}
-                  className="rounded-xl border border-border surface-2 p-6"
+                  className="rounded-3xl bg-card p-6"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="grid size-11 shrink-0 place-items-center rounded-md border border-primary/30 bg-primary/10 text-primary">
+                    <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-background text-primary">
                       <Icon className="size-5" aria-hidden="true" />
                     </div>
                     <div>
@@ -201,7 +189,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
       <section className="border-y border-border/60 surface-1 py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            <p className="text-sm text-muted-foreground">
               Delivery process
             </p>
             <h2 className="mt-2 font-display text-3xl text-foreground md:text-4xl">
@@ -217,7 +205,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {service.process.map((step, index) => (
-              <article key={step.title} className="rounded-xl border border-border surface-2 p-5">
+              <article key={step.title} className="rounded-3xl bg-card p-5">
                 <span className="font-mono text-xs text-primary">
                   Step {index + 1}
                 </span>
@@ -237,7 +225,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-primary">
+              <p className="text-sm text-muted-foreground">
                 Proof and fit
               </p>
               <h2 className="mt-2 font-display text-3xl text-foreground md:text-4xl">
@@ -254,7 +242,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
 
           <div className="grid gap-5 md:grid-cols-3">
             {service.proof.map((item) => (
-              <article key={item.title} className="rounded-xl border border-border surface-2 p-6">
+              <article key={item.title} className="rounded-3xl bg-card p-6">
                 <h3 className="font-display text-xl text-foreground">{item.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {item.description}
@@ -268,7 +256,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
       <section className="border-y border-border/60 surface-1 py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-8 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            <p className="text-sm text-muted-foreground">
               FAQ
             </p>
             <h2 className="mt-2 font-display text-3xl text-foreground md:text-4xl">
@@ -278,7 +266,7 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
 
           <div className="grid gap-4 md:grid-cols-2">
             {service.faqs.map((faq) => (
-              <article key={faq.question} className="rounded-xl border border-border surface-2 p-6">
+              <article key={faq.question} className="rounded-3xl bg-card p-6">
                 <h3 className="font-display text-xl text-foreground">
                   {faq.question}
                 </h3>
@@ -292,9 +280,8 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
       </section>
 
       <section className="relative overflow-hidden py-16 md:py-20">
-        <div className="absolute inset-0 iso-grid opacity-25" aria-hidden="true" />
-        <div className="relative mx-auto max-w-4xl px-5 text-center">
-          <div className="mx-auto grid size-14 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+        <div className="mx-auto max-w-4xl px-5 text-center">
+          <div className="mx-auto grid size-14 place-items-center rounded-2xl border bg-background text-foreground">
             <MessageSquareText className="size-6" aria-hidden="true" />
           </div>
           <h2 className="mt-5 font-display text-3xl text-foreground md:text-4xl">
