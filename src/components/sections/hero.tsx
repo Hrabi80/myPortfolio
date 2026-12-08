@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Check, Code2, FileText, Layers3, List, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { coScalingHomepageUrl } from "@/lib/seo";
 
 const collections = [
   { label: "Pages", icon: FileText },
@@ -25,6 +26,20 @@ export function HeroSection() {
         <p className="mx-auto mt-6 max-w-[30rem] text-base leading-[1.6] text-pretty text-muted-foreground sm:text-lg">
           I’m Ahmed Hrabi, a Tunisia-based developer building fast, easy-to-manage
           websites and applications for remote teams.
+        </p>
+
+        <p className="mx-auto mt-4 max-w-[32rem] text-sm leading-relaxed text-pretty text-muted-foreground">
+          I’m also a co-founder of{" "}
+          <a
+            href={coScalingHomepageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            Co-Scaling
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          , an independent software engineering and digital growth studio.
         </p>
 
         <div className="mt-7 flex flex-wrap justify-center gap-2.5 sm:gap-3">

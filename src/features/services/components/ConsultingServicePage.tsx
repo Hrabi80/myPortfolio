@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
+import { coScalingPayloadCmsUrl } from "@/lib/seo";
 
 type ConsultingServicePageProps = {
   service: ConsultingService;
@@ -278,6 +279,43 @@ export function ConsultingServicePage({ service }: ConsultingServicePageProps) {
           </div>
         </div>
       </section>
+
+      {service.slug === "payload-cms-consultant" ? (
+        <section className="py-12 md:py-16">
+          <div className="mx-auto max-w-6xl px-5">
+            <aside className="rounded-3xl bg-card p-6 sm:p-8 md:flex md:items-center md:justify-between md:gap-10">
+              <div className="max-w-2xl">
+                <p className="text-sm text-muted-foreground">
+                  Co-Scaling · Studio delivery
+                </p>
+                <h2 className="mt-2 text-2xl sm:text-3xl">
+                  Looking for a complete development team?
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  Beyond my individual consulting, I co-founded Co-Scaling to
+                  help businesses design, build, and maintain digital platforms,
+                  including custom Payload CMS and Next.js websites.
+                </p>
+              </div>
+              <Button
+                size="lg"
+                className="mt-6 h-auto min-h-11 w-full shrink-0 whitespace-normal text-left md:mt-0 md:w-auto"
+                asChild
+              >
+                <a
+                  href={coScalingPayloadCmsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore Co-Scaling’s Payload CMS solutions
+                  <span className="sr-only"> (opens in a new tab)</span>
+                  <ExternalLink className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </aside>
+          </div>
+        </section>
+      ) : null}
 
       <section className="relative overflow-hidden py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-5 text-center">

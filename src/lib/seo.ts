@@ -4,6 +4,10 @@ export const siteUrl = (
 
 export const siteName = "Ahmed Hrabi";
 export const personId = `${siteUrl}/#person`;
+export const coScalingOrganizationId = "https://co-scaling.com/#organization";
+export const coScalingHomepageUrl = "https://co-scaling.com";
+export const coScalingPayloadCmsUrl =
+  "https://co-scaling.com/payload-cms-nextjs";
 export const websiteId = `${siteUrl}/#website`;
 export const professionalServiceId = `${siteUrl}/#professional-service`;
 
@@ -52,6 +56,9 @@ export function personJsonLd() {
       "Full-Stack Software Engineer",
     ],
     url: siteUrl,
+    affiliation: {
+      "@id": coScalingOrganizationId,
+    },
     image: absoluteUrl("/assets/avatar.webp"),
     email: "mailto:hrabi.ahmed8@gmail.com",
     telephone: "+21627797784",
@@ -108,6 +115,15 @@ export function personJsonLd() {
         skills: "Next.js, React, Node.js, NestJS, TypeScript, APIs, databases, performance",
       },
     ],
+  };
+}
+
+export function coScalingOrganizationJsonLd() {
+  return {
+    "@type": "Organization",
+    "@id": coScalingOrganizationId,
+    name: "Co-Scaling",
+    url: coScalingHomepageUrl,
   };
 }
 
@@ -170,7 +186,12 @@ export function professionalServiceJsonLd() {
 export function baseJsonLdGraph() {
   return {
     "@context": "https://schema.org",
-    "@graph": [personJsonLd(), websiteJsonLd(), professionalServiceJsonLd()],
+    "@graph": [
+      personJsonLd(),
+      coScalingOrganizationJsonLd(),
+      websiteJsonLd(),
+      professionalServiceJsonLd(),
+    ],
   };
 }
 

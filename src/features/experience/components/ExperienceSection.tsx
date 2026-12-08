@@ -1,6 +1,8 @@
 import { ExperienceCard } from "./ExperienceCard";
 import experienceData from "@/data/experience.json";
 import { Experience } from "@/types/experience";
+import { ArrowUpRight } from "lucide-react";
+import { coScalingHomepageUrl } from "@/lib/seo";
 
 const experiences = experienceData as Experience[];
 
@@ -25,6 +27,30 @@ export function ExperienceSection({ standalone = false }: { standalone?: boolean
             <ExperienceCard key={exp.id} exp={exp} />
           ))}
         </ol>
+
+        {standalone ? (
+          <aside className="mt-10 rounded-3xl bg-card p-6 sm:p-8">
+            <p className="text-sm text-muted-foreground">Entrepreneurship</p>
+            <h2 className="mt-2 text-2xl">
+              Co-founder, Co-Scaling
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Alongside my individual consulting, I co-founded an independent
+              software engineering and digital growth studio focused on custom
+              web platforms, CMS solutions, and business applications.
+            </p>
+            <a
+              href={coScalingHomepageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-sm text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              Visit Co-Scaling
+              <span className="sr-only"> (opens in a new tab)</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </aside>
+        ) : null}
       </div>
     </section>
   );
