@@ -16,16 +16,13 @@ export async function BlogPreviewSection() {
     <BlockWrapper size="medium" className="border-y border-border/60 surface-1">
       <div className="mx-auto max-w-6xl px-5">
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="opacity-0 animate-fade-up">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              Recent writing
-            </p>
-            <h2 className="mt-1 font-display text-3xl text-foreground md:text-4xl">
+          <div>
+            <h2 className="mt-2 text-[clamp(2.3rem,4.8vw,4rem)] leading-[1.1]">
               Latest articles
             </h2>
           </div>
 
-          <div className="opacity-0 animate-fade-up stagger-1">
+          <div>
             <Button variant="outline" asChild>
               <Link href="/blog">
                 Read blog
@@ -36,8 +33,8 @@ export async function BlogPreviewSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {latestPosts.map((post, index) => (
-            <BlogCard key={post.id} post={post} index={index} />
+          {latestPosts.map((post) => (
+            <BlogCard key={post.id} post={post} />
           ))}
         </div>
       </div>

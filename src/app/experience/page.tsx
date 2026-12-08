@@ -37,7 +37,7 @@ export default function ExperiencePage() {
           })),
         })}
       />
-      <ExperienceSection />
+      <ExperienceSection standalone />
     </>
   );
 }

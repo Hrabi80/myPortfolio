@@ -4,7 +4,7 @@ export function WhatsAppButton() {
       href="https://wa.me/21627797784"
       aria-label="Chat on WhatsApp"
       title="Chat on WhatsApp"
-      className="fixed bottom-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe57] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-6 sm:right-6 sm:h-12 sm:w-12"
+      className="fixed bottom-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-card sm:bottom-6 sm:right-6 sm:h-12 sm:w-12"
     >
       <svg
         aria-hidden="true"

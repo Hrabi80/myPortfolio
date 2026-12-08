@@ -11,14 +11,14 @@ export function Footer() {
   ];
 
   return (
-    <footer className="mt-24 border-t border-border/60 surface-1">
+    <footer className="border-t surface-1">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
         <div>
           <Link
             href="/"
-            className="font-display text-lg font-semibold tracking-wide text-foreground"
+            className="font-display text-2xl text-foreground"
           >
-            Hrabi<span className="text-primary">.</span>Portfolio
+            Ahmed Hrabi
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
             Payload CMS consultant and full-stack JavaScript developer in
@@ -27,7 +27,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer navigation">
-          <h2 className="font-display text-sm uppercase tracking-widest text-muted-foreground">
+          <h2 className="font-sans text-sm font-medium text-foreground">
             Explore
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -45,7 +45,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Service pages">
-          <h2 className="font-display text-sm uppercase tracking-widest text-muted-foreground">
+          <h2 className="font-sans text-sm font-medium text-foreground">
             Services
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
@@ -63,7 +63,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-display text-sm uppercase tracking-widest text-muted-foreground">
+          <h2 className="font-sans text-sm font-medium text-foreground">
             Connect
           </h2>
           <div className="mt-3 flex items-center gap-3">
@@ -72,7 +72,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="rounded-md border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <Github className="size-4" />
             </a>
@@ -81,7 +81,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="rounded-md border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <Linkedin className="size-4" />
             </a>
@@ -90,14 +90,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Twitter"
-              className="rounded-md border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <Twitter className="size-4" />
             </a>
             <a
               href="mailto:hrabi.ahmed8@gmail.com"
               aria-label="Email Ahmed Hrabi"
-              className="rounded-md border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              className="rounded-full border border-border p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
             >
               <Mail className="size-4" />
             </a>
@@ -106,7 +106,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border/60 px-5 py-5 text-center text-xs text-muted-foreground">
-        &copy; {new Date().getFullYear()} Ahmed Hrabi. Built with depth.
+        &copy; {new Date().getFullYear()} Ahmed Hrabi.
       </div>
     </footer>
   );

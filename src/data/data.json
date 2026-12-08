@@ -18,11 +18,10 @@
       "live": "",
       "publishedAt": "2024-07-01",
       "status": "published",
-      "coverImage": "/assets/projects-illustration.png",
+      "coverImage": "/assets/rental-editorial.webp",
       "gallery": [
-        "/assets/projects-illustration.png",
-        "/assets/hero-illustration.png",
-        "/assets/skills-illustration.png"
+        "/assets/rental-editorial.webp",
+        "/assets/rental-cms-editorial.webp"
       ]
     },
     {
@@ -42,11 +41,10 @@
       "live": "",
       "publishedAt": "2024-05-01",
       "status": "published",
-      "coverImage": "/assets/blog-illustration.png",
+      "coverImage": "/assets/insurance-editorial.webp",
       "gallery": [
-        "/assets/blog-illustration.png",
-        "/assets/projects-illustration.png",
-        "/assets/contact-illustration.png"
+        "/assets/insurance-editorial.webp",
+        "/assets/insurance-layout-editorial.webp"
       ]
     }
   ],

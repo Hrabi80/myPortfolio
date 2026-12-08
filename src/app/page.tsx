@@ -7,7 +7,7 @@ import { ContactSection } from "@/components/sections/contact";
 import { ServicesSection } from "@/components/sections/services";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { consultingServices } from "@/data/services";
-import { absoluteUrl, personId, siteUrl, websiteId } from "@/lib/seo";
+import { absoluteUrl, personId, siteName, siteUrl, websiteId } from "@/lib/seo";
 import { Metadata } from "next";
 
 export const revalidate = 60; // Revalidate every 60 seconds
@@ -22,17 +22,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ahmed-hrabi.vercel.app",
-    siteName: "Ahmed Hrabi Portfolio",
+    url: siteUrl,
+    siteName,
     title: "Ahmed Hrabi | Payload CMS Consultant & Full-Stack JS Developer",
     description:
       "Tunisia-based Payload CMS consultant and full-stack JavaScript developer for remote teams.",
     images: [
       {
-        url: "https://ahmed-hrabi.vercel.app/og-image.webp",
+        url: `${siteUrl}/portfolio-editorial.webp`,
         width: 1200,
         height: 630,
-        alt: "Ahmed Hrabi Portfolio",
+        alt: siteName,
       },
     ],
   },

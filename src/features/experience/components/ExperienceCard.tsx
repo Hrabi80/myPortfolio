@@ -1,45 +1,26 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Experience } from "@/types/experience";
 
 interface ExperienceCardProps {
   exp: Experience;
-  index: number;
 }
 
-export function ExperienceCard({ exp, index }: ExperienceCardProps) {
+export function ExperienceCard({ exp }: ExperienceCardProps) {
   return (
     <li className="relative">
-      <span
-        className="absolute -left-[42px] top-2 grid size-8 place-items-center rounded-md font-mono text-xs font-semibold text-primary-foreground"
-        style={{
-          background: "var(--gradient-primary)",
-          boxShadow: "var(--shadow-glow)",
-        }}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
+      <span className="absolute -left-[1.55rem] top-6 size-2.5 rounded-full border border-foreground bg-background sm:-left-[2.35rem]" aria-hidden="true" />
 
       <Link href={`/experience/${exp.id}`} className="group block">
         <article
-          className="relative overflow-hidden rounded-xl border border-border surface-2 p-6 transition-all hover:border-primary/40"
-          style={{
-            boxShadow: "var(--shadow-elevate-1)",
-            transform: `perspective(1200px) rotateY(${index % 2 ? 2 : -2}deg)`,
-          }}
+          className="relative overflow-hidden rounded-3xl bg-card p-6 transition-colors hover:bg-card/70"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="font-mono text-xs text-primary">{exp.period}</span>
-            <Badge
-              variant="outline"
-              className="rounded-full border-border bg-background/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
-            >
-              {exp.type}
-            </Badge>
+            <span className="text-sm text-muted-foreground">{exp.period}</span>
+            <span className="text-xs text-muted-foreground">{exp.type}</span>
           </div>
 
-          <h3 className="mt-2 font-display text-2xl text-foreground transition-colors group-hover:text-primary">
+          <h3 className="mt-2 font-display text-2xl text-foreground group-hover:underline underline-offset-4">
             {exp.title}
           </h3>
 
@@ -69,11 +50,11 @@ export function ExperienceCard({ exp, index }: ExperienceCardProps) {
             </ul>
           ) : null}
 
-          <div className="mt-5 flex flex-wrap gap-1.5">
+          <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
             {exp.skills.slice(0, 7).map((skill) => (
               <span
                 key={skill}
-                className="rounded bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                className="text-xs text-muted-foreground"
               >
                 {skill}
               </span>

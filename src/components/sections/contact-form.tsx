@@ -69,8 +69,7 @@ export function ContactForm() {
     <>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="rounded-xl border border-border surface-2 p-6 md:p-8"
-        style={{ boxShadow: "var(--shadow-elevate-2)" }}
+        className="rounded-3xl bg-card p-6 md:p-8"
       >
         <h3 className="font-display text-2xl text-foreground">
           Send a message
@@ -79,60 +78,72 @@ export function ContactForm() {
         <div className="mt-6 space-y-5">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">
+              <label htmlFor="contact-name" className="text-sm font-medium text-foreground">
                 Name
               </label>
               <Input
+                id="contact-name"
                 {...register("name")}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "contact-name-error" : undefined}
                 placeholder="John Doe"
-                className="h-12 rounded-md border-border/70 bg-background/70"
+                className="h-12 rounded-2xl bg-background"
               />
               {errors.name && (
-                <p className="text-xs text-red-300">{errors.name.message}</p>
+                <p id="contact-name-error" className="text-sm text-destructive">{errors.name.message}</p>
               )}
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">
+              <label htmlFor="contact-email" className="text-sm font-medium text-foreground">
                 Email
               </label>
               <Input
+                id="contact-email"
                 {...register("email")}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "contact-email-error" : undefined}
                 type="email"
                 placeholder="john@example.com"
-                className="h-12 rounded-md border-border/70 bg-background/70"
+                className="h-12 rounded-2xl bg-background"
               />
               {errors.email && (
-                <p className="text-xs text-red-300">{errors.email.message}</p>
+                <p id="contact-email-error" className="text-sm text-destructive">{errors.email.message}</p>
               )}
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
+            <label htmlFor="contact-subject" className="text-sm font-medium text-foreground">
               Subject
             </label>
             <Input
+              id="contact-subject"
               {...register("subject")}
+              aria-invalid={Boolean(errors.subject)}
+              aria-describedby={errors.subject ? "contact-subject-error" : undefined}
               placeholder="Project inquiry"
-              className="h-12 rounded-md border-border/70 bg-background/70"
+              className="h-12 rounded-2xl bg-background"
             />
             {errors.subject && (
-              <p className="text-xs text-red-300">{errors.subject.message}</p>
+              <p id="contact-subject-error" className="text-sm text-destructive">{errors.subject.message}</p>
             )}
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
+            <label htmlFor="contact-message" className="text-sm font-medium text-foreground">
               Message
             </label>
             <Textarea
+              id="contact-message"
               {...register("message")}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "contact-message-error" : undefined}
               placeholder="Tell me about your project..."
               rows={5}
-              className="resize-none rounded-md border-border/70 bg-background/70"
+              className="resize-none rounded-2xl bg-background"
             />
             {errors.message && (
-              <p className="text-xs text-red-300">{errors.message.message}</p>
+              <p id="contact-message-error" className="text-sm text-destructive">{errors.message.message}</p>
             )}
           </div>
 
@@ -148,7 +159,7 @@ export function ContactForm() {
           </Button>
         </div>
       </form>
-      <Toaster richColors />
+      <Toaster theme="light" richColors />
     </>
   );
 }

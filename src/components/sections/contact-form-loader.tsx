@@ -14,18 +14,17 @@ const ContactForm = dynamic(
 function ContactFormSkeleton() {
   return (
     <div
-      className="rounded-xl border border-border surface-2 p-6 md:p-8"
-      style={{ boxShadow: "var(--shadow-elevate-2)" }}
+      className="rounded-3xl bg-card p-6 md:p-8"
       aria-hidden="true"
     >
       <div className="h-8 w-44 rounded bg-muted/70" />
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="h-12 rounded-md border border-border bg-background/70" />
-        <div className="h-12 rounded-md border border-border bg-background/70" />
+        <div className="h-12 rounded-2xl border bg-background" />
+        <div className="h-12 rounded-2xl border bg-background" />
       </div>
-      <div className="mt-5 h-12 rounded-md border border-border bg-background/70" />
-      <div className="mt-5 h-36 rounded-md border border-border bg-background/70" />
-      <div className="mt-5 h-12 rounded-md bg-primary/25" />
+      <div className="mt-5 h-12 rounded-2xl border bg-background" />
+      <div className="mt-5 h-36 rounded-2xl border bg-background" />
+      <div className="mt-5 h-12 rounded-full bg-primary/15" />
     </div>
   );
 }

@@ -33,8 +33,7 @@ export function ExperienceDetailClient({
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="vanish-bg relative overflow-hidden border-b border-border/60">
-        <div className="absolute inset-0 iso-grid opacity-50" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border/60">
 
         <div className="relative mx-auto max-w-5xl px-5 py-16 md:py-20">
           <Link
@@ -89,7 +88,7 @@ export function ExperienceDetailClient({
         <div className="mx-auto grid max-w-5xl gap-8 px-5 md:grid-cols-[1fr_320px]">
           <div className="space-y-8">
             {experience.summary ? (
-              <div className="rounded-xl border border-border surface-2 p-6">
+              <div className="rounded-3xl bg-card p-6">
                 <p className="text-lg leading-8 text-muted-foreground">
                   {experience.summary}
                 </p>
@@ -97,7 +96,7 @@ export function ExperienceDetailClient({
             ) : null}
 
             {experience.responsibilities?.length ? (
-              <section className="rounded-xl border border-border surface-2 p-6">
+              <section className="rounded-3xl bg-card p-6">
                 <h2 className="font-display text-2xl text-foreground">
                   Key responsibilities
                 </h2>
@@ -116,7 +115,7 @@ export function ExperienceDetailClient({
             ) : null}
 
             {experience.achievements?.length ? (
-              <section className="rounded-xl border border-border surface-2 p-6">
+              <section className="rounded-3xl bg-card p-6">
                 <h2 className="font-display text-2xl text-foreground">
                   Key achievements
                 </h2>
@@ -138,7 +137,7 @@ export function ExperienceDetailClient({
           </div>
 
           <aside className="space-y-6 md:sticky md:top-24 md:h-fit">
-            <div className="rounded-xl border border-border surface-2 p-6">
+            <div className="rounded-3xl bg-card p-6">
               <h2 className="font-display text-xl text-foreground">
                 Technologies used
               </h2>
@@ -155,7 +154,7 @@ export function ExperienceDetailClient({
             </div>
 
             {experience.tools?.length ? (
-              <div className="rounded-xl border border-border surface-2 p-6">
+              <div className="rounded-3xl bg-card p-6">
                 <h2 className="font-display text-xl text-foreground">
                   Tools and platforms
                 </h2>
@@ -174,7 +173,6 @@ export function ExperienceDetailClient({
 
             <div
               className="rounded-xl border border-primary/30 bg-primary/10 p-6"
-              style={{ boxShadow: "var(--shadow-glow)" }}
             >
               <h2 className="font-display text-xl text-foreground">
                 Interested in similar results?

@@ -33,7 +33,7 @@ export function ProjectClient({ project }: ProjectClientProps) {
 
       <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0">
-          <div className="font-mono text-xs uppercase tracking-widest text-primary">
+          <div className="text-sm text-muted-foreground">
             {dateFormatter(project.publishedAt)} / case study
           </div>
 
@@ -59,8 +59,7 @@ export function ProjectClient({ project }: ProjectClientProps) {
 
           {coverImage ? (
             <div
-              className="relative mt-10 aspect-video overflow-hidden rounded-xl border border-border surface-2"
-              style={{ boxShadow: "var(--shadow-elevate-2)" }}
+              className="relative mt-10 aspect-video overflow-hidden rounded-3xl bg-card"
             >
               <Image
                 src={coverImage}
@@ -73,7 +72,7 @@ export function ProjectClient({ project }: ProjectClientProps) {
             </div>
           ) : null}
 
-          <article className="mt-10 rounded-xl border border-border surface-2 p-6 md:p-8">
+          <article className="mt-10 rounded-3xl bg-card p-6 md:p-8">
             <h2 className="font-display text-2xl text-foreground">
               Project overview
             </h2>
@@ -85,8 +84,7 @@ export function ProjectClient({ project }: ProjectClientProps) {
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:h-fit">
           <div
-            className="rounded-xl border border-border surface-2 p-6"
-            style={{ boxShadow: "var(--shadow-elevate-1)" }}
+            className="rounded-3xl bg-card p-6"
           >
             <h2 className="font-display text-xl text-foreground">
               Project details
@@ -130,7 +128,7 @@ export function ProjectClient({ project }: ProjectClientProps) {
           </div>
 
           {galleryImages.length > 0 ? (
-            <div className="rounded-xl border border-border surface-2 p-5">
+            <div className="rounded-3xl bg-card p-5">
               <GalleryLoader images={galleryImages} title="Project gallery" />
             </div>
           ) : null}

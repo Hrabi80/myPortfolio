@@ -2,6 +2,7 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://ahmed-hrabi.vercel.app"
 ).replace(/\/$/, "");
 
+export const siteName = "Ahmed Hrabi";
 export const personId = `${siteUrl}/#person`;
 export const websiteId = `${siteUrl}/#website`;
 export const professionalServiceId = `${siteUrl}/#professional-service`;
@@ -114,7 +115,8 @@ export function websiteJsonLd() {
   return {
     "@type": "WebSite",
     "@id": websiteId,
-    name: "Ahmed Hrabi Portfolio",
+    name: siteName,
+    alternateName: "Ahmed Hrabi Portfolio",
     url: siteUrl,
     inLanguage: "en",
     description:
@@ -134,7 +136,7 @@ export function professionalServiceJsonLd() {
     "@id": professionalServiceId,
     name: "Ahmed Hrabi Web Development Consulting",
     url: siteUrl,
-    image: absoluteUrl("/og-image.webp"),
+    image: absoluteUrl("/portfolio-editorial.webp"),
     description:
       "Remote Payload CMS, Next.js, Node.js, NestJS, TypeScript, and technical SEO consulting for European and international teams.",
     founder: {

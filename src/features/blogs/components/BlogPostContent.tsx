@@ -29,7 +29,7 @@ export function BlogPostContent({ post }: BlogPostContentProps) {
       </Button>
 
       {post.coverImage ? (
-        <div className="mb-10 overflow-hidden rounded-xl border border-border/60 bg-muted/60 shadow-soft">
+        <div className="mb-10 overflow-hidden rounded-xl border border-border/60 bg-muted/60">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={post.coverImage}
